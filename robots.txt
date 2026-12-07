@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://taeyoung1973.github.io/beyond/sitemap.xml
