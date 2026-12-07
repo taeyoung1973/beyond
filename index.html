@@ -1188,6 +1188,9 @@ h1 .role{
   var timer = null;
 
   var BOOK_URL = "https://m.blog.naver.com/taeyoung1973";
+  var YOUTUBE_URL = "https://www.youtube.com/@user-rekindman1973";
+  var INSTAGRAM_URL = "https://www.instagram.com/itaeyoung1973/";
+  var TIKTOK_URL = "https://www.tiktok.com/@user4935148139161";
   var EDUWILL_URL = "https://gnland.eduwill.net/Single/SingleDetail?mIdx=3499";
   var TEL = "tel:010-2559-2416";
   var MAIL = "mailto:taeyoung1973@naver.com";
@@ -1268,13 +1271,16 @@ h1 .role{
     {
       id: "sns",
       chip: "블로그·SNS",
-      keys: ["블로그", "유튜브", "인스타", "sns", "채널", "네이버", "글", "소식", "구독"],
+      keys: ["블로그", "유튜브", "인스타", "틱톡", "sns", "채널", "네이버", "글", "소식", "구독"],
       blocks: [
-        { t: "p", v: "네이버 블로그 ‘부동산 친절맨’에서 부동산·경매 이야기, 스터디 소식, 강의 후기를 꾸준히 올리고 있습니다." },
-        { t: "p", v: "유튜브·인스타그램 링크는 아직 이 페이지에 없습니다. 블로그나 문의로 안내받으실 수 있습니다." },
+        { t: "p", v: "네이버 블로그 ‘부동산 친절맨’에 부동산·경매 이야기, 스터디 소식, 강의 후기를 꾸준히 올리고 있습니다." },
+        { t: "p", v: "유튜브 ‘부동산 친절맨’, 인스타그램, 틱톡 ‘친절맨’에서도 영상과 소식으로 만나실 수 있습니다." },
+        { t: "p", v: "아래 버튼을 누르시면 각 채널로 바로 이동합니다." },
         { t: "acts", v: [
-          { label: "블로그 바로가기", href: BOOK_URL, ext: true },
-          { label: "문의하기", href: "#contact" }
+          { label: "네이버 블로그", href: BOOK_URL, ext: true },
+          { label: "유튜브", href: YOUTUBE_URL, ext: true },
+          { label: "인스타그램", href: INSTAGRAM_URL, ext: true },
+          { label: "틱톡", href: TIKTOK_URL, ext: true }
         ] }
       ]
     },
