@@ -563,6 +563,139 @@ h1 .role{
   .js .reveal{opacity:1;transform:none;transition:none}
   .btn,.copy,.head-cta{transition:none}
 }
+/* ================= 안내 챗봇 (플로팅) ================= */
+.gbot{
+  position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));
+  z-index:70;font-family:var(--font-body);letter-spacing:-.01em;
+}
+.gbot-btn{
+  display:inline-flex;align-items:center;gap:9px;border:0;cursor:pointer;
+  font-family:inherit;font-size:.86rem;font-weight:600;line-height:1.2;
+  padding:11px 17px 11px 14px;border-radius:999px;
+  background:var(--navy);color:#F7F3E9;
+  box-shadow:0 14px 30px -14px rgba(15,34,61,.75),inset 0 0 0 1px rgba(217,183,108,.42);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.gbot-btn:hover{transform:translateY(-2px);box-shadow:0 18px 34px -14px rgba(15,34,61,.82),inset 0 0 0 1px rgba(217,183,108,.66)}
+.gbot-btn:active{transform:translateY(0)}
+.gbot-btn svg{flex:none;display:block}
+.gbot-btn-dot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(200,155,60,.22)}
+.gbot.open .gbot-btn{display:none}
+
+.gbot-panel{
+  position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));
+  width:min(372px,calc(100vw - 24px));
+  height:min(560px,calc(100vh - 108px));
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--surface);color:var(--ink);
+  border:1px solid var(--line-strong);border-radius:18px;
+  box-shadow:0 30px 70px -34px rgba(15,34,61,.62),0 2px 8px rgba(15,34,61,.06);
+}
+@supports (height:100dvh){
+  .gbot-panel{height:min(560px,calc(100dvh - 108px))}
+}
+.gbot-panel[hidden]{display:none}
+
+.gbot-head{
+  flex:none;display:flex;align-items:center;gap:10px;
+  padding:12px 12px 12px 14px;background:var(--navy);color:#F7F3E9;
+}
+.gbot-av{
+  flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;
+  background:rgba(217,183,108,.18);color:#D9B76C;
+  font-family:var(--font-display);font-size:15px;font-weight:600;letter-spacing:0;
+}
+.gbot-ht{min-width:0;flex:1}
+.gbot-ht strong{display:block;font-size:.86rem;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.gbot-ht em{
+  display:block;font-style:normal;font-size:.7rem;color:#B8C3D4;line-height:1.4;margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.gbot-x{
+  flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;
+  background:transparent;border:1px solid rgba(247,243,233,.26);color:#EDE7DA;
+  font-family:inherit;font-size:15px;line-height:1;cursor:pointer;
+}
+.gbot-x:hover{background:rgba(217,183,108,.16);border-color:#D9B76C;color:#D9B76C}
+
+.gbot-body{
+  flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  padding:14px 14px 8px;background:var(--bg);
+  display:flex;flex-direction:column;gap:9px;scrollbar-width:thin;
+}
+.gbot-msg{
+  max-width:88%;font-size:.82rem;line-height:1.62;border-radius:13px;padding:10px 12px;
+  overflow-wrap:anywhere;
+}
+.gbot-msg p{margin:0}
+.gbot-msg p+p{margin-top:7px}
+.gbot-bot{
+  align-self:flex-start;background:var(--surface);border:1px solid var(--line);
+  border-bottom-left-radius:5px;box-shadow:0 1px 2px rgba(15,34,61,.04);
+}
+.gbot-me{align-self:flex-end;background:var(--navy);color:#F7F3E9;border-bottom-right-radius:5px}
+.gbot-items{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gbot-item{padding:8px 10px;border-radius:9px;background:var(--surface-2);border:1px solid var(--line)}
+.gbot-item b{display:block;font-size:.78rem;font-weight:600;color:var(--ink);line-height:1.45}
+.gbot-item span{display:block;font-size:.74rem;color:var(--muted);line-height:1.55;margin-top:2px}
+.gbot-acts{margin:9px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.gbot-act{
+  display:inline-flex;align-items:center;gap:4px;text-decoration:none;
+  font-size:.74rem;font-weight:600;line-height:1.3;color:var(--gold-ink);
+  background:var(--gold-soft);border:1px solid rgba(200,155,60,.36);
+  border-radius:999px;padding:5px 10px;
+}
+.gbot-act:hover{background:var(--gold);color:#1a1408;border-color:var(--gold)}
+
+.gbot-chips{
+  flex:none;display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;
+  padding:8px 12px;background:var(--surface);border-top:1px solid var(--line);
+  scrollbar-width:none;
+}
+.gbot-chips::-webkit-scrollbar{display:none}
+.gbot-chip{
+  flex:none;font-family:inherit;font-size:.74rem;font-weight:600;line-height:1.3;
+  color:var(--ink-soft);background:var(--surface-2);border:1px solid var(--line-strong);
+  border-radius:999px;padding:6px 11px;cursor:pointer;white-space:nowrap;
+}
+.gbot-chip:hover{border-color:var(--gold);color:var(--gold-ink);background:var(--gold-soft)}
+
+.gbot-form{
+  flex:none;display:flex;gap:7px;
+  padding:10px 12px calc(11px + env(safe-area-inset-bottom));
+  background:var(--surface);border-top:1px solid var(--line);
+}
+.gbot-form input{
+  flex:1;min-width:0;font-family:inherit;font-size:.84rem;color:var(--ink);
+  background:var(--bg);border:1px solid var(--line-strong);border-radius:10px;
+  padding:9px 11px;line-height:1.4;
+}
+.gbot-form input::placeholder{color:var(--muted)}
+.gbot-form input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.gbot-form button{
+  flex:none;font-family:inherit;font-size:.8rem;font-weight:600;color:#F7F3E9;
+  background:var(--navy);border:0;border-radius:10px;padding:0 14px;cursor:pointer;
+}
+.gbot-form button:hover{background:#18304F}
+.gbot-sr{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+@media (max-width:520px){
+  .gbot{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
+  .gbot-btn{padding:10px 14px 10px 12px;font-size:.8rem;gap:7px}
+  .gbot-panel{
+    left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));
+    width:auto;height:min(78vh,560px);border-radius:16px;
+  }
+  @supports (height:100dvh){
+    .gbot-panel{height:min(78dvh,560px)}
+  }
+}
+@media (prefers-reduced-motion: reduce){
+  .gbot-btn{transition:none}
+}
+
 </style>
 </head>
 <body id="top">
@@ -1010,5 +1143,363 @@ h1 .role{
   }
 })();
 </script>
+<!-- ================= 안내 챗봇 ================= -->
+<div class="gbot" id="gbot">
+  <button class="gbot-btn" id="gbot-open" type="button" aria-expanded="false" aria-controls="gbot-panel">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 6.2A2.7 2.7 0 017.2 3.5h9.6a2.7 2.7 0 012.7 2.7v6.6a2.7 2.7 0 01-2.7 2.7H12l-4.4 3.3a.6.6 0 01-.96-.48V15.5h-.44a2.7 2.7 0 01-2.7-2.7V6.2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.4 8.4h7.2M8.4 11.4h4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <span class="gbot-btn-txt">안내 챗봇</span>
+    <span class="gbot-btn-dot" aria-hidden="true"></span>
+  </button>
+
+  <section class="gbot-panel" id="gbot-panel" role="dialog" aria-modal="false" aria-labelledby="gbot-title" hidden>
+    <header class="gbot-head">
+      <span class="gbot-av" aria-hidden="true">이</span>
+      <span class="gbot-ht">
+        <strong id="gbot-title">부동산 친절맨 안내</strong>
+        <em>이태영 교수 · 자주 묻는 질문</em>
+      </span>
+      <button class="gbot-x" id="gbot-close" type="button" aria-label="안내 창 닫기">✕</button>
+    </header>
+
+    <div class="gbot-body" id="gbot-body" role="log" aria-live="polite" aria-label="안내 대화"></div>
+
+    <div class="gbot-chips" id="gbot-chips" aria-label="자주 묻는 질문 바로가기"></div>
+
+    <form class="gbot-form" id="gbot-form" autocomplete="off">
+      <label class="gbot-sr" for="gbot-input">질문 입력</label>
+      <input id="gbot-input" type="text" name="q" placeholder="예: 특강, 경매, 책, 연락" enterkeyhint="send">
+      <button type="submit">보내기</button>
+    </form>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var root = document.getElementById("gbot");
+  if (!root) { return; }
+  var btn = document.getElementById("gbot-open");
+  var panel = document.getElementById("gbot-panel");
+  var closeBtn = document.getElementById("gbot-close");
+  var body = document.getElementById("gbot-body");
+  var chipBox = document.getElementById("gbot-chips");
+  var form = document.getElementById("gbot-form");
+  var input = document.getElementById("gbot-input");
+  var started = false;
+  var timer = null;
+
+  var BOOK_URL = "https://m.blog.naver.com/taeyoung1973";
+  var EDUWILL_URL = "https://gnland.eduwill.net/Single/SingleDetail?mIdx=3499";
+  var TEL = "tel:010-2559-2416";
+  var MAIL = "mailto:taeyoung1973@naver.com";
+
+  function reduced() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  var GREETING = [
+    { t: "p", v: "안녕하세요. 이태영 교수 안내 도우미입니다." },
+    { t: "p", v: "강의 커리큘럼, 특강·출강 문의, 에듀윌 임장반, 저서, 연락처를 바로 안내해 드립니다. 아래 질문을 누르시거나 궁금한 단어를 입력해 주세요." }
+  ];
+
+  var TOPICS = [
+    {
+      id: "curriculum",
+      chip: "강의 커리큘럼",
+      keys: ["커리큘럼", "강의내용", "강의내역", "강의목록", "어떤강의", "무슨강의", "과정", "수업", "프로그램", "평생교육원", "주민자치", "평생학습", "기관", "배우", "교육과정"],
+      blocks: [
+        { t: "p", v: "기관과 대상에 맞춰 세 갈래로 커리큘럼을 준비하고 있습니다." },
+        { t: "list", v: [
+          { h: "대학·대학원 평생교육원", p: "부동산 경매 기초 · 부동산 경매 중급(권리분석·임차인·배당) · 소액 투자 실전 — 정규 학기부터 4~8주 단기 과정까지" },
+          { h: "주민자치센터·평생학습관", p: "전세사기 예방법(안심전세) · 내 집 마련 기초 · 생활 속 부동산·경매 입문 · 노후 준비 재테크 — 한두 시간 특강부터 4주 입문 과정까지" },
+          { h: "아카데미·공인중개사 실무", p: "공인중개사 개업 준비와 입지 선정 · 매물 확보 및 당근 직거래 활용·마케팅 전략" }
+        ] },
+        { t: "p", v: "기관의 일정·대상·강의 시간에 맞춰 조정하고, 요청하시는 주제로 새로 구성할 수도 있습니다." },
+        { t: "acts", v: [
+          { label: "커리큘럼 자세히 보기", href: "#curriculum" },
+          { label: "출강 문의하기", href: "#contact" }
+        ] }
+      ]
+    },
+    {
+      id: "lecture",
+      chip: "특강·출강 문의",
+      keys: ["특강", "출강", "강연", "초청", "섭외", "기업", "관공서", "지자체", "스터디", "소모임", "문의", "강의요청", "강사요청"],
+      blocks: [
+        { t: "p", v: "대학·대학원 평생교육원, 주민자치센터·지자체, 기업·기관 특강, 스터디·소모임까지 출강하고 있습니다." },
+        { t: "p", v: "일정과 대상, 원하시는 주제를 알려주시면 과정을 맞춰 제안드립니다." },
+        { t: "p", v: "전화 010-2559-2416 · 이메일 taeyoung1973@naver.com" },
+        { t: "acts", v: [
+          { label: "전화 걸기", href: TEL },
+          { label: "이메일 보내기", href: MAIL },
+          { label: "출강 안내 보기", href: "#contact" }
+        ] }
+      ]
+    },
+    {
+      id: "eduwill",
+      chip: "에듀윌 임장반",
+      keys: ["에듀윌", "임장반", "임장", "소액투자", "7기", "노량진", "수강", "신청", "개강", "무료특강", "드림타워"],
+      blocks: [
+        { t: "p", v: "에듀윌부동산아카데미에서 ‘이태영의 소액투자임장반 7기(2월~3월 과정)’를 진행합니다." },
+        { t: "list", v: [
+          { h: "개강", p: "2027년 2월 20일(토) · 6주 과정(현장 임장 포함)" },
+          { h: "장소", p: "서울 동작구 장승배기로 168 드림타워 4층(노량진)" },
+          { h: "무료 특강", p: "개강 전 2027년 2월 13일(토) 오후 3시 · ‘지역 부동산 투자 분석’" }
+        ] },
+        { t: "p", v: "수강료와 신청 절차는 에듀윌 공식 페이지에서 확인하실 수 있습니다." },
+        { t: "acts", v: [
+          { label: "수강 신청 페이지", href: EDUWILL_URL, ext: true },
+          { label: "강의 안내 보기", href: "#lectures" }
+        ] }
+      ]
+    },
+    {
+      id: "book",
+      chip: "저서 안내",
+      keys: ["책", "저서", "도서", "출간", "집필", "상가3채", "1억", "어디서사"],
+      blocks: [
+        { t: "p", v: "저서 『나는 수도권 상가 3채 1억에 샀다』(2025)가 있습니다." },
+        { t: "p", v: "소액으로 수도권 상가를 사고 운용하는 과정을 담은 책입니다. 온라인·오프라인 서점에서 만나보실 수 있습니다." },
+        { t: "acts", v: [
+          { label: "교수 소개 보기", href: "#about" }
+        ] }
+      ]
+    },
+    {
+      id: "sns",
+      chip: "블로그·SNS",
+      keys: ["블로그", "유튜브", "인스타", "sns", "채널", "네이버", "글", "소식", "구독"],
+      blocks: [
+        { t: "p", v: "네이버 블로그 ‘부동산 친절맨’에서 부동산·경매 이야기, 스터디 소식, 강의 후기를 꾸준히 올리고 있습니다." },
+        { t: "p", v: "유튜브·인스타그램 링크는 아직 이 페이지에 없습니다. 블로그나 문의로 안내받으실 수 있습니다." },
+        { t: "acts", v: [
+          { label: "블로그 바로가기", href: BOOK_URL, ext: true },
+          { label: "문의하기", href: "#contact" }
+        ] }
+      ]
+    },
+    {
+      id: "contact",
+      chip: "연락처 보기",
+      keys: ["연락", "전화", "번호", "이메일", "메일", "문자", "카톡", "카카오", "상담", "연락처"],
+      blocks: [
+        { t: "p", v: "전화 010-2559-2416, 이메일 taeyoung1973@naver.com 입니다." },
+        { t: "p", v: "전화가 어려우시면 문자나 이메일로 남겨주세요. 확인 후 순서대로 연락드립니다." },
+        { t: "acts", v: [
+          { label: "전화 걸기", href: TEL },
+          { label: "이메일 보내기", href: MAIL },
+          { label: "연락처 섹션", href: "#contact" }
+        ] }
+      ]
+    },
+    {
+      id: "auction",
+      chip: "경매 강의",
+      keys: ["경매", "권리분석", "입찰", "낙찰", "배당", "등기", "임차인", "명도", "유치권", "법정지상권"],
+      blocks: [
+        { t: "p", v: "경매는 기초와 중급으로 나눠 진행합니다." },
+        { t: "list", v: [
+          { h: "부동산 경매 기초", p: "경매 신청부터 입찰·낙찰·잔금·명도까지의 절차와 기본 용어, 등기부 읽는 법을 처음 접하는 분의 눈높이로 풀어냅니다." },
+          { h: "부동산 경매 중급", p: "등기사항전부증명서와 임대차 관계를 함께 읽으며, 배당과 매수인이 인수하는 권리를 실제 사례로 정리합니다." }
+        ] },
+        { t: "acts", v: [
+          { label: "커리큘럼 보기", href: "#curriculum" },
+          { label: "출강 문의", href: "#contact" }
+        ] }
+      ]
+    },
+    {
+      id: "about",
+      chip: "교수 소개",
+      keys: ["소개", "교수님", "경력", "약력", "누구", "이력", "자격", "공인중개사", "학력", "포트폴리오"],
+      blocks: [
+        { t: "p", v: "이태영 교수는 2003년 공인중개사 자격을 취득한 뒤 직접 매입·임대·경매를 반복하며 실전 경험을 쌓았고, 2024년 9월부터 에듀윌부동산아카데미에서 강의하고 있습니다." },
+        { t: "p", v: "세종·서울 부동산 스터디 ‘오투처’ 리더이며, 단국대학교 고분자공학과를 졸업했습니다." },
+        { t: "acts", v: [
+          { label: "교수 소개 보기", href: "#about" }
+        ] }
+      ]
+    },
+    {
+      id: "hello",
+      keys: ["안녕", "하이", "반가", "처음"],
+      blocks: [
+        { t: "p", v: "안녕하세요. 무엇을 도와드릴까요?" },
+        { t: "p", v: "아래 메뉴에서 골라 주시거나, ‘경매’, ‘특강’, ‘책’, ‘연락’처럼 단어만 입력하셔도 됩니다." }
+      ]
+    },
+    {
+      id: "thanks",
+      keys: ["감사", "고마", "수고"],
+      blocks: [
+        { t: "p", v: "감사합니다. 더 궁금한 점이 있으면 언제든 물어봐 주세요." }
+      ]
+    }
+  ];
+
+  var FALLBACK = [
+    { t: "p", v: "그 질문은 제가 바로 답하기 어렵습니다." },
+    { t: "p", v: "아래 메뉴에서 골라 주시거나, 전화·이메일로 문의해 주세요. 확인 후 순서대로 연락드립니다." },
+    { t: "acts", v: [
+      { label: "전화 걸기", href: TEL },
+      { label: "이메일 보내기", href: MAIL }
+    ] }
+  ];
+
+  function scrollToId(hash) {
+    var target = document.querySelector(hash);
+    if (!target) { return; }
+    var y = target.getBoundingClientRect().top + window.pageYOffset - 66;
+    if (y < 0) { y = 0; }
+    if (window.scrollTo) {
+      window.scrollTo({ top: y, behavior: reduced() ? "auto" : "smooth" });
+    } else {
+      window.scrollTo(0, y);
+    }
+  }
+
+  function renderBlocks(wrap, blocks) {
+    blocks.forEach(function (b) {
+      if (b.t === "p") {
+        var p = document.createElement("p");
+        p.textContent = b.v;
+        wrap.appendChild(p);
+      } else if (b.t === "list") {
+        var ul = document.createElement("ul");
+        ul.className = "gbot-items";
+        b.v.forEach(function (it) {
+          var li = document.createElement("li");
+          li.className = "gbot-item";
+          var h = document.createElement("b");
+          h.textContent = it.h;
+          var s = document.createElement("span");
+          s.textContent = it.p;
+          li.appendChild(h);
+          li.appendChild(s);
+          ul.appendChild(li);
+        });
+        wrap.appendChild(ul);
+      } else if (b.t === "acts") {
+        var al = document.createElement("ul");
+        al.className = "gbot-acts";
+        b.v.forEach(function (a) {
+          var li = document.createElement("li");
+          var link = document.createElement("a");
+          link.className = "gbot-act";
+          link.href = a.href;
+          link.textContent = a.label;
+          if (a.ext) {
+            link.target = "_blank";
+            link.rel = "noopener";
+          }
+          if (a.href.charAt(0) === "#") {
+            link.addEventListener("click", function (e) {
+              e.preventDefault();
+              close();
+              scrollToId(a.href);
+            });
+          }
+          li.appendChild(link);
+          al.appendChild(li);
+        });
+        wrap.appendChild(al);
+      }
+    });
+  }
+
+  function addBot(blocks) {
+    var wrap = document.createElement("div");
+    wrap.className = "gbot-msg gbot-bot";
+    renderBlocks(wrap, blocks);
+    body.appendChild(wrap);
+    body.scrollTop = body.scrollHeight;
+  }
+
+  function addUser(text) {
+    var wrap = document.createElement("div");
+    wrap.className = "gbot-msg gbot-me";
+    var p = document.createElement("p");
+    p.textContent = text;
+    wrap.appendChild(p);
+    body.appendChild(wrap);
+    body.scrollTop = body.scrollHeight;
+  }
+
+  function normalize(s) {
+    return String(s).toLowerCase().replace(/[\s\u00a0]+/g, "");
+  }
+
+  function findTopic(text) {
+    var q = normalize(text);
+    if (!q) { return null; }
+    var best = null;
+    var bestScore = 0;
+    TOPICS.forEach(function (t) {
+      var score = 0;
+      t.keys.forEach(function (k) {
+        if (q.indexOf(normalize(k)) !== -1) { score += normalize(k).length; }
+      });
+      if (score > bestScore) { bestScore = score; best = t; }
+    });
+    return best;
+  }
+
+  function reply(text) {
+    addUser(text);
+    var topic = findTopic(text);
+    if (timer) { clearTimeout(timer); }
+    timer = setTimeout(function () {
+      addBot(topic ? topic.blocks : FALLBACK);
+    }, 200);
+  }
+
+  function open() {
+    panel.hidden = false;
+    root.classList.add("open");
+    btn.setAttribute("aria-expanded", "true");
+    if (!started) {
+      started = true;
+      addBot(GREETING);
+    }
+    body.scrollTop = body.scrollHeight;
+    try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
+  }
+
+  function close() {
+    panel.hidden = true;
+    root.classList.remove("open");
+    btn.setAttribute("aria-expanded", "false");
+    try { btn.focus({ preventScroll: true }); } catch (e) { btn.focus(); }
+  }
+
+  btn.addEventListener("click", open);
+  closeBtn.addEventListener("click", close);
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !panel.hidden) { close(); }
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = input.value.trim();
+    if (!v) { return; }
+    input.value = "";
+    reply(v);
+  });
+
+  TOPICS.forEach(function (t) {
+    if (!t.chip) { return; }
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "gbot-chip";
+    b.textContent = t.chip;
+    b.addEventListener("click", function () { reply(t.chip); });
+    chipBox.appendChild(b);
+  });
+})();
+</script>
+
 </body>
 </html>
