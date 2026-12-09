@@ -445,6 +445,20 @@ h1 .role{
   border:1px solid var(--line-strong);border-radius:4px;
   box-shadow:0 12px 26px -16px rgba(15,34,61,.6);
 }
+/* 저서 독자 서평 */
+.book-review-label{
+  margin:12px 0 0;font-size:.7rem;font-weight:700;letter-spacing:.12em;color:var(--gold-ink);
+}
+.book-review{
+  margin:6px 0 0;padding:12px 14px 12px 16px;
+  border-left:3px solid var(--gold);border-radius:0 10px 10px 0;
+  background:var(--surface-2);
+}
+.book-review p{
+  margin:0;font-family:var(--font-display);font-size:.9rem;
+  color:var(--ink-soft);line-height:1.72;letter-spacing:-0.005em;
+}
+.book-review p + p{margin-top:6px}
 
 /* curriculum */
 .tabs{
@@ -951,7 +965,11 @@ h1 .role{
           <li>
             <span class="tl-when">2025</span>
             <h3>저서 <span class="book-title">『나는 수도권 상가 3채 1억에 샀다』</span></h3>
-            <p>소액으로 수도권 상가를 사고 운용하는 과정을 담은 책입니다.</p>
+            <p class="book-review-label">독자 서평</p>
+            <blockquote class="book-review">
+              <p>처음에는 상가에 대한 책인 줄 알았는데요, 읽다 보니 부동산 소액 투자의 바이블 같은 책입니다.</p>
+              <p>한 개인의 생생한 경험을 책 한 권으로 접할 수 있다는 점이 좋았습니다.</p>
+            </blockquote>
           </li>
           <li>
             <span class="tl-when">2026</span>
